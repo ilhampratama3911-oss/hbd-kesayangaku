@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun, Sayang! 🎉💕</title>
+<style>
+  :root {
+    --pink: #ff66b2;
+    --light-pink: #ffe6f0;
+    --accent: #ff4da6;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+    overflow-x: hidden;
+    color: #333;
+  }
+
+  h1 {
+    text-align: center;
+    color: var(--pink);
+    font-size: 3em;
+    margin-top: 20px;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  /* Tombol musik */
+  .music-control {
+    text-align: center;
+    margin: 15px 0;
+  }
+  .music-control button {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .music-control button:hover {
+    background: var(--accent);
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 30px auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(255, 102, 178, 0.5);
+    overflow-y: auto;
+    max-height: 60vh;
+    position: relative;
+    transition: all 0.5s ease;
+  }
+
+  p {
+    font-size: 1.2em;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+  }
+
+  /* Animasi bunga */
+  .flower {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    background: url('https://i.ibb.co/0Gm9x0b/flower.png') no-repeat center/contain;
+    animation: float 12s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0% {transform: translateY(100vh) rotate(0deg) translateX(0);}
+    50% {transform: translateY(50vh) rotate(180deg) translateX(20px);}
+    100% {transform: translateY(-50px) rotate(360deg) translateX(-20px);}
+  }
+
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+  /* Scrollbar */
+  .container::-webkit-scrollbar { width:10px; }
+  .container::-webkit-scrollbar-track { background: var(--light-pink); border-radius:10px; }
+  .container::-webkit-scrollbar-thumb { background: var(--pink); border-radius:10px; }
+
+  /* Confetti smooth */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+    z-index: 9999;
+    border-radius: 50%;
+    animation: fall 6s linear infinite;
+  }
+  @keyframes fall {
+    0% {transform: translateY(-10px) rotate(0deg);}
+    50% {transform: translateY(50vh) rotate(180deg) translateX(15px);}
+    100% {transform: translateY(100vh) rotate(360deg) translateX(-15px);}
+  }
+
+  /* Teks animasi shimmer + floating */
+  #typedText {
+    white-space: pre-wrap;
+    opacity: 0;
+    transition: opacity 1s ease-in;
+    background: linear-gradient(90deg, #ff66b2, #ff4da6, #ff99cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s infinite, floatText 4s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes shimmer {
+    0% {background-position: -500px 0;}
+    100% {background-position: 500px 0;}
+  }
+
+  @keyframes floatText {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+  }
+</style>
+</head>
+<body>
+<h1>Selamat Ulang Tahun, Sayang! 🎉💕</h1>
+
+<!-- Tombol musik -->
+<div class="music-control">
+  <button id="playPauseBtn">Pause Music</button>
+</div>
+
+<div class="container">
+  <p id="typedText"></p>
+</div>
+
+<!-- Musik background -->
+<audio id="bgMusic" loop>
+  <source src="mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+  const bgMusic = document.getElementById('bgMusic');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const body = document.body;
+
+  // Mulai musik setelah klik pertama di halaman
+  let musicStarted = false;
+  body.addEventListener('click', () => {
+    if (!musicStarted) {
+      bgMusic.play();
+      musicStarted = true;
+    }
+  });
+
+  // Tombol Play / Pause
+  playPauseBtn.addEventListener('click', () => {
+    if(bgMusic.paused){
+      bgMusic.play();
+      playPauseBtn.textContent = 'Pause Music';
+    } else {
+      bgMusic.pause();
+      playPauseBtn.textContent = 'Putar Lagunya Sayang';
+    }
+  });
+
+  // Bunga acak
+  for(let i=0;i<10;i++){
+    let flower=document.createElement('div');
+    flower.classList.add('flower');
+    flower.style.left=Math.random()*100+'vw';
+    flower.style.animationDuration=(8+Math.random()*6)+'s';
+    flower.style.width=(20+Math.random()*20)+'px';
+    flower.style.height=flower.style.width;
+    document.body.appendChild(flower);
+  }
+
+  // Confetti smooth
+  function createConfetti(){
+    for(let i=0;i<20;i++){
+      let confetti=document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.left=Math.random()*100+'vw';
+      confetti.style.backgroundColor=`hsl(${Math.random()*360},70%,60%)`;
+      confetti.style.width=(5+Math.random()*10)+'px';
+      confetti.style.height=confetti.style.width;
+      confetti.style.animationDuration=(4+Math.random()*3)+'s';
+      document.body.appendChild(confetti);
+      setTimeout(()=>confetti.remove(),6000);
+    }
+  }
+  setInterval(createConfetti, 1000);
+
+  // Typing effect
+  const text=`Ucapan selamat ulang tahun buat adek kesayangane mas dibaca sayangg nggeh pelan-pelan aja ya kaleh diresapi kata-katane mas😘\n\nUntuk pertama dan terakhir kalinya mas mengucapkan selamat ulang tahun untuk perempuan yang mas palingg sayangi sepenuh hatine mass ya itu adekk😗🤍\n\nSelamat ulang tahun sayangg nggeh ulang tahune adekk ke berapa ini ke-20 yaa ciee-ciee sayangg sudah berkepala dua adekk niki ndak mpun dewasa adekk masyaAllah tabarakAllah tambah besar adekk nggeh🤭\n\nSelamat bertambah umur sayangg, doane mas niki semoga diumur adekk sekarangg adekk jauh lebih baik sayangg nggeh dari sebelum-sebelumnyaa nggeh, adek semakin paham mana seng baik mana seng buruk nggeh, semoga adekk menjadi pribadi yang baik lagi kedepan buat dirine adekk, buat mas tentunya, buat keluargane adekk jugaa, buat orang lain juga sayangg. Semoga adekk selalu dalam lindungan Allah, selalu taat sama Allah dan orang tua sayangg nggeh selalu manut sama mas nggeh nggak boleh ngebantah nggeh sayanggg🤭, selalu bertambah iman juga, ibadahnya dikencengi lagi sayangg nggeh, semoga adekk selalu kuat menghadapi hari"ne adekk nggeh, selalu dikelilingi orang" baikk, sukses selalu buat adekk semangat kuliahnya sayangg nggeh bentar lagi wisuda katane mau nikah sama mas nek mpun bar kuliahe nembe tunangan sama mas🤭🤍, dann yang paling penting semoga hubungane mas sama adekk tetep bertahan selamanya langgeng sampe nek mpun halal sayangg nggeh🤍\n\nEmmm pesane mas niki sayangg buatt adekk, adekk nggak bolehh bosen" nggeh sama mas sayangg selalu sama mas sayangg nggeh nggak bolehh nyerahh tetap semangatt adek nek capek kan adekk ada mas selalu seng ada buat adekk teruss, adekk nggak boleh berubah sayangg nggeh nek berubah harus jadi lebih baik sayangg nggeh😗, sak niki kan sampun besarr adekk nggeh bertambah umure ampun nuruti egone adekk nggeh nek sama mas nggeh ampun gengsi" sayangg nggeh biasa mawon🤭, terusss apa ya terimakasih adekk sampun nerima mas nek kehidupane adekk nggeh mas mencoba sayangg sama adekk teruss selau cinta sama adekk meskipun awale beratt mas yakin adekk sagett yakinn percaya sama mas sayangg, terimakasihh adekk yang selalu buat hari"ne mas selalu senang bahagia semenjak ada adekk, maafin mas juga sayangg nggeh nek mas niki ada salahh seng buat adekk nesu" terus biasanya ndak tapi adekk nek ngoten ampun wegah bosen sama mas nggeh sayangg nggak boleh wegahh, terimakasih juga adekk sampun sabar ngadepi mas nggeh sayanggg seng dimana mas selalu khawatir sama adekk takut nek adekk aneh" mas ngoten niku karena takut kehilangan adekk, terimakasih juga sayangg sampun nemenin mas terus sayangg nggeh selalu jadi tempat cerita terbaik buat mas, dan meskipun mas mboten orang pertama dan mas hanya orang baru yang dimana seng mboten seberuntung orang lama nggeh sayangg seng dimana itu pastinya dicintai adekk dengan hebatt dan bukan orang pertama kalinya juga yang menyatakan cinta dan sayangg nek adekk tapi mas tulus sayangg sama adekk nggak main" mas sayangg sama adekk mau bagaimanapun mas tetep sayangg sama adekk, dan meskipun mas mboten orang pertama dan mas hanya orang baru yang dimana seng mboten seberuntung orang lama nggeh sayangg seng dimana itu pastinya dicintai adekk dengan hebatt dan bukan orang pertama kalinya juga yang menyatakan cinta dan sayangg nek adekk tapi mas tulus sayangg sama adekk nggak main" mas sayangg sama adekk mau bagaimanapun mas tetep sayangg sama adekk🤍.\n\nDARI KESAYANGANNYA ADEK YANG SETIAP SAAT SELALU SAYANG SAMA ADEKK:)\n\nLOVE YOU MORE SAYANGGGG🤍`;
+
+  let i=0;
+  const typedText=document.getElementById('typedText');
+  function typeText(){
+    if(i<text.length){
+      typedText.innerHTML+=text.charAt(i);
+      typedText.style.opacity=1;
+      i++;
+      setTimeout(typeText,40);
+    }
+  }
+  typeText();
+</script>
+</body>
+</html>
